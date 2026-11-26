@@ -22,8 +22,18 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="space-y-2">
-            <span className="font-bold text-slate-200 block">Sections</span>
+            <span className="font-bold text-slate-200 block">Community & Links</span>
             <ul className="space-y-1">
+              <li>
+                <a
+                  href={process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029Vb767HICcW4rTeQV3k43'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1"
+                >
+                  WhatsApp Channel &rarr;
+                </a>
+              </li>
               <li><Link href="/" className="hover:text-white">All Jobs</Link></li>
               <li><Link href="/blog" className="hover:text-white">Career Articles</Link></li>
               <li><Link href="/about" className="hover:text-white">About Us</Link></li>

@@ -61,10 +61,24 @@ strong, b, .dg-meta-table strong {
 }
 
 .prose a {
-  color: #1d4ed8 !important;
-  text-decoration: underline !important;
+  color: #1d4ed8;
+  text-decoration: underline;
 }
 
 .prose a:hover {
-  color: #1e40af !important;
+  color: #1e40af;
+}
+
+/* Ensure buttons inside prose retain white text and proper button styling */
+.prose a[style*="background"],
+.prose a[style*="background-color"],
+.prose a[style*="#1d4ed8"],
+.prose a[style*="#1e40af"],
+.prose a[style*="#2563eb"],
+.prose a[style*="#16a34a"],
+.prose a[style*="#059669"],
+.prose a.dg-btn,
+.prose a.btn {
+  color: #ffffff !important;
+  text-decoration: none !important;
 }

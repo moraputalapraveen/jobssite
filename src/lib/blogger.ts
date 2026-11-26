@@ -55,6 +55,12 @@ function extractFirstImage(html: string): string | undefined {
 }
 
 function extractApplyLink(html: string, fallbackUrl: string): string {
+  // Priority 0: Markdown link like [Apply on Official Career Site →](https://...)
+  const mdMatch = html.match(/\[[^\]]*(?:apply|register|careers|apply\s+here|official)[^\]]*\]\((https?:\/\/[^\s\)]+)\)/i);
+  if (mdMatch && mdMatch[1]) {
+    return mdMatch[1].trim();
+  }
+
   // Look for application links (Indeed, company ATS, forms, careers)
   const hrefs = Array.from(html.matchAll(/href=["'](https?:\/\/[^"']+)["']/gi)).map(m => m[1]);
   
@@ -75,6 +81,28 @@ function extractApplyLink(html: string, fallbackUrl: string): string {
   }
 
   return fallbackUrl;
+}
+
+export function formatPostContent(html: string): string {
+  if (!html) return '';
+
+  // 1. Convert markdown apply links [Apply...](https://...) into a high-visibility button
+  let formatted = html.replace(
+    /\[([^\]]*(?:apply|register|careers|official)[^\]]*)\]\((https?:\/\/[^\s\)]+)\)/gi,
+    `<div style="text-align: center; margin: 30px 0;">
+      <a href="$2" target="_blank" rel="noopener noreferrer nofollow" style="background-color: #1d4ed8; color: #ffffff !important; padding: 14px 32px; text-decoration: none !important; font-size: 15px; font-weight: bold; border-radius: 8px; display: inline-block;">
+        $1 &rarr;
+      </a>
+    </div>`
+  );
+
+  // 2. Convert any remaining generic markdown links [Text](url) to styled anchor tags
+  formatted = formatted.replace(
+    /\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; text-decoration: underline; font-weight: 600;">$1</a>'
+  );
+
+  return formatted;
 }
 
 interface TableMetadata {
@@ -405,7 +433,7 @@ function parseBloggerApiItems(items: BloggerApiItem[]): { jobs: JobItem[]; blogs
         applyUrl,
         sourceUrl: item.url,
         summary: cleanText.slice(0, 180) + '...',
-        contentHtml: content,
+        contentHtml: formatPostContent(content),
         tags: allTags.slice(0, 5),
         featured: labels.some(l => l.toLowerCase() === 'featured')
       });
@@ -423,7 +451,7 @@ function parseBloggerApiItems(items: BloggerApiItem[]): { jobs: JobItem[]; blogs
         publishedAt: item.published,
         updatedAt: item.updated,
         summary: cleanText.slice(0, 200) + '...',
-        contentHtml: content,
+        contentHtml: formatPostContent(content),
         coverImage: cover,
         tags: labels,
         readTimeMinutes: Math.max(2, Math.ceil(cleanText.split(/\s+/).length / 200))
@@ -487,7 +515,7 @@ function parseBloggerFeedEntries(entries: BloggerFeedEntry[]): { jobs: JobItem[]
         applyUrl,
         sourceUrl: postLink,
         summary: cleanText.slice(0, 180) + '...',
-        contentHtml: content,
+        contentHtml: formatPostContent(content),
         tags: labels.length ? labels : [type, category],
         featured: labels.some(l => l.toLowerCase() === 'featured')
       });
@@ -503,7 +531,7 @@ function parseBloggerFeedEntries(entries: BloggerFeedEntry[]): { jobs: JobItem[]
         },
         publishedAt: published,
         summary: cleanText.slice(0, 200) + '...',
-        contentHtml: content,
+        contentHtml: formatPostContent(content),
         coverImage: entry.media$thumbnail?.url || extractFirstImage(content),
         tags: labels,
         readTimeMinutes: Math.max(2, Math.ceil(cleanText.split(/\s+/).length / 200))

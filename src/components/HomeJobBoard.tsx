@@ -134,6 +134,22 @@ export default function HomeJobBoard({ initialJobs, initialBlogs }: HomeJobBoard
         </div>
       </div>
 
+      {/* WhatsApp Community Channel Banner */}
+      <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2.5 text-emerald-950 font-medium">
+          <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span>Follow the official <strong>Hireme4you</strong> channel on WhatsApp for fast job notifications & off-campus alerts!</span>
+        </div>
+        <a
+          href={process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029Vb767HICcW4rTeQV3k43'}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-3.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shrink-0 transition shadow-sm"
+        >
+          Join WhatsApp &rarr;
+        </a>
+      </div>
+
       {/* Top Banner AdSense Slot */}
       <AdSenseSlot slotId="header-leaderboard" format="horizontal" />
 

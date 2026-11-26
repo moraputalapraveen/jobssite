@@ -3,12 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Briefcase, FileText, Info, Mail } from 'lucide-react';
+import { Menu, X, Briefcase, FileText, Info, Mail, MessageCircle } from 'lucide-react';
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Hireme4job';
+  const whatsappUrl = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029Vb767HICcW4rTeQV3k43';
 
   const navLinks = [
     { href: '/', label: 'All Jobs', icon: Briefcase },
@@ -27,7 +28,19 @@ export default function Header() {
       {/* Top subtle bar */}
       <div className="bg-slate-900 text-slate-300 text-xs py-1.5 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <span>Verified Job Openings & Career Guidance</span>
+          <div className="flex items-center gap-2">
+            <span>Verified Job Openings & Career Guidance</span>
+            <span className="hidden sm:inline text-slate-600">•</span>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+              Follow Hireme4you WhatsApp Channel
+            </a>
+          </div>
           <div className="flex items-center gap-3">
             <Link href="/disclaimer" className="text-amber-400 hover:underline">
               Anti-Scam Notice
@@ -74,10 +87,19 @@ export default function Header() {
         </nav>
 
         {/* Action Button */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-2">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-sm"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            WhatsApp Alerts
+          </a>
           <Link
             href="/contact"
-            className="px-4 py-2 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition"
+            className="px-3.5 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition"
           >
             Submit a Vacancy
           </Link>
@@ -115,10 +137,19 @@ export default function Header() {
             );
           })}
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-center w-full py-2.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Follow Hireme4you on WhatsApp
+            </a>
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-center w-full py-2 rounded bg-blue-700 text-white text-xs font-semibold"
+              className="text-center w-full py-2 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold"
             >
               Submit a Vacancy
             </Link>

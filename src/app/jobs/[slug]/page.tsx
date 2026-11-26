@@ -12,7 +12,9 @@ import {
   ExternalLink, 
   AlertTriangle, 
   ChevronLeft,
-  CheckCircle2
+  CheckCircle2,
+  MessageCircle,
+  Share2
 } from 'lucide-react';
 
 interface JobPageProps {
@@ -53,6 +55,11 @@ export default async function JobDetailPage({ params }: JobPageProps) {
     day: 'numeric',
     year: 'numeric',
   });
+
+  const whatsappChannelUrl = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029Vb767HICcW4rTeQV3k43';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hireme4job.vercel.app';
+  const shareText = encodeURIComponent(`🔥 Hiring Alert: ${job.company} is hiring for ${job.title}!\n📍 Location: ${job.location}\n💰 Salary: ${job.salary || 'Best in Industry'}\n\n👉 Apply here: ${siteUrl}/jobs/${job.slug}`);
+  const whatsappShareUrl = `https://api.whatsapp.com/send?text=${shareText}`;
 
   // Google JobPosting JSON-LD Schema
   const jsonLd = {
@@ -129,15 +136,23 @@ export default async function JobDetailPage({ params }: JobPageProps) {
               </div>
             </div>
 
-            {/* Apply button */}
-            <div className="shrink-0">
+            {/* Action buttons */}
+            <div className="shrink-0 flex flex-wrap sm:flex-col gap-2">
               <a
                 href={job.applyUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition shadow-sm"
               >
                 Apply on Official Site <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={whatsappShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-xs transition"
+              >
+                <Share2 className="w-3.5 h-3.5 text-emerald-600" /> Share on WhatsApp
               </a>
             </div>
           </div>
@@ -163,6 +178,32 @@ export default async function JobDetailPage({ params }: JobPageProps) {
           </div>
         </div>
 
+        {/* WhatsApp Channel Alert Banner */}
+        <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow">
+              <MessageCircle className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-emerald-950">
+                Join Hireme4you Official WhatsApp Channel
+              </h3>
+              <p className="text-xs text-emerald-800 mt-0.5 leading-relaxed">
+                Follow our WhatsApp channel to get fast job notifications, interview updates, and off-campus drive alerts directly on your phone.
+              </p>
+            </div>
+          </div>
+          <a
+            href={whatsappChannelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition shrink-0 shadow"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Follow on WhatsApp
+          </a>
+        </div>
+
         {/* AdSlot */}
         <AdSenseSlot slotId="job-top" format="horizontal" />
 
@@ -177,18 +218,28 @@ export default async function JobDetailPage({ params }: JobPageProps) {
             dangerouslySetInnerHTML={{ __html: job.contentHtml }}
           />
 
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs text-slate-400">
               Tags: {job.tags.join(', ')}
             </span>
-            <a
-              href={job.applyUrl}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="px-4 py-2 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs"
-            >
-              Apply Now
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href={whatsappShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-xs flex items-center gap-1.5 transition"
+              >
+                <Share2 className="w-3.5 h-3.5 text-emerald-600" /> Share on WhatsApp
+              </a>
+              <a
+                href={job.applyUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="px-4 py-2 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition"
+              >
+                Apply Now
+              </a>
+            </div>
           </div>
         </div>
 

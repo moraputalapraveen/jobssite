@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getBlogBySlug, fetchFromBlogger } from '@/lib/blogger';
 import AdSenseSlot from '@/components/AdSenseSlot';
-import { Clock, Calendar, ChevronLeft, ArrowRight } from 'lucide-react';
+import { Clock, Calendar, ChevronLeft, ArrowRight, MessageCircle } from 'lucide-react';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -97,6 +97,28 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
           className="prose max-w-none text-slate-800 text-sm sm:text-base leading-relaxed space-y-3"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
+      </div>
+
+      {/* WhatsApp Community Alert */}
+      <div className="p-4 sm:p-5 rounded-lg bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <MessageCircle className="w-5 h-5" />
+          </div>
+          <div>
+            <span className="font-bold text-emerald-950 block text-sm">Join Hireme4you on WhatsApp</span>
+            <span className="text-emerald-800">Get daily career guides, resume templates, and fast job alerts.</span>
+          </div>
+        </div>
+        <a
+          href={process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029Vb767HICcW4rTeQV3k43'}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1.5 shrink-0 transition shadow-sm"
+        >
+          <MessageCircle className="w-3.5 h-3.5" />
+          Join Channel
+        </a>
       </div>
 
       <AdSenseSlot slotId="article-bottom" format="horizontal" />
