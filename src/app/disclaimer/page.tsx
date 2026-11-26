@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'CareerSprint';
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'support@careersprint.com';
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hireme4you4@gmail.com';
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">

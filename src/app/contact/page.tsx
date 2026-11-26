@@ -6,7 +6,7 @@ import AdSenseSlot from '@/components/AdSenseSlot';
 
 export default function ContactPage() {
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Hireme4job';
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hireme4you@gmail.com';
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hireme4you4@gmail.com';
 
   const [formData, setFormData] = useState({
     name: '',
