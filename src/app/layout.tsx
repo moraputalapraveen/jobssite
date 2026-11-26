@@ -34,6 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${siteName}`,
     },
     description: 'Find verified corporate and public sector vacancies, remote job alerts, and actionable interview advice.',
+    verification: {
+      google: 'googleed3272f3e05de7fb',
+    },
   };
 }
 
