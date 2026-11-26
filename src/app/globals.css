@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Enforce high contrast for all tables (especially Blogger imported job tables) */
+table, .dg-meta-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  margin: 16px 0 !important;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+th, .dg-meta-table th {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 10px 12px !important;
+  text-align: left !important;
+}
+
+td, .dg-meta-table td {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 10px 12px !important;
+}
+
+strong, b, .dg-meta-table strong {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+/* Prose high contrast */
+.prose {
+  color: #1e293b !important;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.prose p, .prose li {
+  color: #334155 !important;
+  line-height: 1.7 !important;
+}
+
+.prose a {
+  color: #1d4ed8 !important;
+  text-decoration: underline !important;
+}
+
+.prose a:hover {
+  color: #1e40af !important;
 }
