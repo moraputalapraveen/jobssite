@@ -23,8 +23,8 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'CareerSprint';
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careersprint.com';
+  const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Hireme4job';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hireme4job.vercel.app';
   const tagline = process.env.NEXT_PUBLIC_SITE_TAGLINE || 'Verified Job Openings & Career Guidance';
 
   return {

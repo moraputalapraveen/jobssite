@@ -8,7 +8,7 @@ import { Menu, X, Briefcase, FileText, Info, Mail } from 'lucide-react';
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'CareerSprint';
+  const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Hireme4job';
 
   const navLinks = [
     { href: '/', label: 'All Jobs', icon: Briefcase },
@@ -41,14 +41,14 @@ export default function Header() {
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2">
           <div className="w-9 h-9 rounded bg-blue-700 text-white flex items-center justify-center font-bold text-lg">
-            J
+            H
           </div>
           <div>
             <span className="text-xl font-bold tracking-tight text-slate-900">
               {siteName}
             </span>
             <span className="text-xs text-slate-500 block -mt-0.5">
-              Jobs & Career Portal
+              Verified Jobs & Career Openings
             </span>
           </div>
         </Link>

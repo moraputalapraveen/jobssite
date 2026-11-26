@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { fetchFromBlogger } from '@/lib/blogger';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careersprint.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hireme4job.vercel.app';
   const { jobs, blogs } = await fetchFromBlogger();
   const buildDate = new Date('2026-11-26T00:00:00Z');
 

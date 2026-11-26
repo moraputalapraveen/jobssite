@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 
 export default function Footer() {
-  const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'CareerSprint';
+  const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Hireme4job';
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hireme4you@gmail.com';
 
   return (
     <footer className="w-full bg-slate-900 text-slate-400 border-t border-slate-800 mt-12 text-xs">
@@ -13,6 +14,9 @@ export default function Footer() {
             <span className="font-bold text-sm text-white">{siteName}</span>
             <p className="text-slate-400 text-xs leading-relaxed">
               Curated employment board, walk-in alerts, and practical career tips for job seekers.
+            </p>
+            <p className="text-[11px] text-slate-500 pt-1">
+              Email: <a href={`mailto:${contactEmail}`} className="text-slate-300 hover:underline">{contactEmail}</a>
             </p>
           </div>
 
