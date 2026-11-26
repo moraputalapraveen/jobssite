@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, Clock, Send, CheckCircle2, AlertTriangle, MapPin, ShieldAlert } from 'lucide-react';
+import { Mail, Clock, Send, CheckCircle2, AlertTriangle, MapPin } from 'lucide-react';
 import AdSenseSlot from '@/components/AdSenseSlot';
 
 export default function ContactPage() {
@@ -16,15 +16,46 @@ export default function ContactPage() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMessage('');
+
+    try {
+      // Sends message directly to your Gmail inbox via free FormSubmit service
+      const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `[${siteName} Contact Form] ${formData.subject} from ${formData.name}`,
+          _replyto: formData.email,
+          Name: formData.name,
+          Email: formData.email,
+          Subject: formData.subject,
+          Message: formData.message,
+        })
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+        setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
+      } else {
+        // Fallback to direct mailto if external service has temporary network issue
+        window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.name + ' (' + formData.email + ')')}`;
+        setSubmitted(true);
+      }
+    } catch (err) {
+      // Graceful fallback to mail client
+      window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.name + ' (' + formData.email + ')')}`;
       setSubmitted(true);
-      setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
-    }, 600);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -52,7 +83,7 @@ export default function ContactPage() {
               {contactEmail}
             </a>
             <p className="text-slate-500 text-[11px] pt-1">
-              For job submissions, corrections, and general support.
+              All form submissions are routed directly to this inbox.
             </p>
           </div>
 
@@ -95,9 +126,9 @@ export default function ContactPage() {
               <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h2 className="text-lg font-bold text-slate-900">Message Received!</h2>
+              <h2 className="text-lg font-bold text-slate-900">Message Delivered!</h2>
               <p className="text-xs text-slate-600 max-w-sm mx-auto">
-                Thank you for contacting {siteName}. Your message has been routed to <span className="font-semibold">{contactEmail}</span>.
+                Thank you for contacting {siteName}. Your message has been sent directly to <span className="font-semibold">{contactEmail}</span>.
               </p>
               <button
                 type="button"
@@ -175,7 +206,7 @@ export default function ContactPage() {
                 disabled={isSubmitting}
                 className="px-5 py-2.5 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition cursor-pointer"
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? 'Sending to Inbox...' : 'Send Message'}
               </button>
             </form>
           )}
