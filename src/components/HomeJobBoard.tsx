@@ -176,7 +176,7 @@ export default function HomeJobBoard({ initialJobs, initialBlogs }: HomeJobBoard
           }`}
         >
           <FileText className="w-4 h-4" />
-          Career Articles ({filteredBlogs.length})
+          Interview Tips ({filteredBlogs.length})
         </button>
       </div>
 

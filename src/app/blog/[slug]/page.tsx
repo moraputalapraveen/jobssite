@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   return {
-    title: `${post.title} | Career Guide`,
+    title: `${post.title} | Interview Tips`,
     description: post.summary,
   };
 }
@@ -49,7 +49,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-xs text-slate-500">
         <Link href="/blog" className="hover:text-blue-700 flex items-center gap-1">
-          <ChevronLeft className="w-3.5 h-3.5" /> Back to Articles
+          <ChevronLeft className="w-3.5 h-3.5" /> Back to Interview Tips
         </Link>
         <span>/</span>
         <span className="text-blue-700 font-medium">{post.category}</span>

@@ -13,7 +13,7 @@ export default function Header() {
 
   const navLinks = [
     { href: '/', label: 'All Jobs', icon: Briefcase },
-    { href: '/blog', label: 'Career Blog', icon: FileText },
+    { href: '/blog', label: 'Interview Tips', icon: FileText },
     { href: '/about', label: 'About', icon: Info },
     { href: '/contact', label: 'Contact', icon: Mail },
   ];

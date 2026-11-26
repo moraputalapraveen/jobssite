@@ -35,7 +35,7 @@ export default function Footer() {
                 </a>
               </li>
               <li><Link href="/" className="hover:text-white">All Jobs</Link></li>
-              <li><Link href="/blog" className="hover:text-white">Career Articles</Link></li>
+              <li><Link href="/blog" className="hover:text-white">Interview Tips</Link></li>
               <li><Link href="/about" className="hover:text-white">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-white">Contact Desk</Link></li>
             </ul>

@@ -3,8 +3,8 @@ import HomeJobBoard from '@/components/HomeJobBoard';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Verified Job Openings, Govt Vacancies & Career Articles',
-  description: 'Search latest job alerts, remote positions, freshers opportunities, and actionable career guidance.',
+  title: 'Verified Job Openings, Govt Vacancies & Interview Tips',
+  description: 'Search latest job alerts, remote positions, freshers opportunities, and actionable interview tips.',
 };
 
 export default async function HomePage() {
